@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Face Swap - Gemini 3 Pro Image Preview</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="logo">◉</div>
+      <nav class="nav-pill">
+        <a href="#">Overview</a>
+        <a href="#">Generator</a>
+        <a href="#">Quality</a>
+        <a href="#">FAQ</a>
+      </nav>
+      <button class="ghost-btn" type="button">Face Studio</button>
+    </header>
+
+    <section class="hero-card">
+      <p class="chip">Gemini 3 Pro Image Preview</p>
+      <h1>One-click AI Face Swap</h1>
+      <p class="subtitle">Upload a thumbnail + portrait and generate a cinematic, realistic swap in seconds.</p>
+
+      <form id="swapForm" class="panel">
+        <div class="upload-grid">
+          <section class="upload-card">
+            <h2>Base Image (Thumbnail)</h2>
+            <label class="dropzone" data-target="thumbnail">
+              <input id="thumbnail" name="thumbnail" type="file" accept="image/png,image/jpeg" required />
+              <span>Click or drag & drop JPG/PNG</span>
+            </label>
+            <img id="thumbnailPreview" class="preview hidden" alt="Thumbnail preview" />
+          </section>
+
+          <section class="upload-card">
+            <h2>Face Image (Portrait)</h2>
+            <label class="dropzone" data-target="portrait">
+              <input id="portrait" name="portrait" type="file" accept="image/png,image/jpeg" required />
+              <span>Click or drag & drop JPG/PNG</span>
+            </label>
+            <img id="portraitPreview" class="preview hidden" alt="Portrait preview" />
+          </section>
+        </div>
+
+        <label for="instructions">Extra Instructions (optional)</label>
+        <textarea id="instructions" name="instructions" rows="4" placeholder="e.g., match skin tone exactly, keep shadows soft and natural"></textarea>
+
+        <div class="actions-row">
+          <label class="toggle-row">
+            <input type="checkbox" id="highRealism" name="highRealism" />
+            <span>High realism mode</span>
+          </label>
+          <button type="submit" id="submitBtn">Generate Swap</button>
+        </div>
+      </form>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section id="resultSection" class="result hidden">
+        <div class="result-head">
+          <h2>Generated Image</h2>
+          <a id="downloadBtn" class="download-btn" download="face-swap-result.png">Download Image</a>
+        </div>
+        <img id="resultImage" alt="Generated face swap image" />
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
